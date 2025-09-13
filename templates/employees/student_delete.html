@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4>Delete Student</h4>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete <strong>{{ student.name }}</strong>?</p>
+                <p><small class="text-muted">This action cannot be undone. All interview results for this student will also be deleted.</small></p>
+                
+                <div class="mt-4">
+                    <form method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                    </form>
+                    <a href="{% url 'student_list' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Interview Results</h2>
+        <p class="text-muted">{{ interview.company_name }} - {{ interview.date|date:"M d, Y" }}</p>
+    </div>
+    <a href="{% url 'interview_list' %}" class="btn btn-outline-secondary">Back to Interviews</a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Student Results</h5>
+            </div>
+            <div class="card-body">
+                {% if students %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Batch</th>
+                                    <th>College</th>
+                                    <th>Current Result</th>
+                                    <th>Update Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                <tr>
+                                    <td>{{ student.name }}</td>
+                                    <td>{{ student.batch }}</td>
+                                    <td>{{ student.college }}</td>
+                                    <td>
+                                        {% if student.id in results %}
+                                            <span class="badge 
+                                                {% if results|get_item:student.id.result == 'pass' %}bg-success
+                                                {% elif results|get_item:student.id.result == 'fail' %}bg-danger
+                                                {% elif results|get_item:student.id.result == 'on_hold' %}bg-warning
+                                                {% else %}bg-secondary{% endif %}">
+                                                {{ results|get_item:student.id.get_result_display }}
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Not Attempted</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <form method="post" class="d-flex gap-2">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="student_id" value="{{ student.id }}">
+                                            <select name="result" class="form-select form-select-sm" style="width: 150px;">
+                                                <option value="pass" {% if student.id in results and results|get_item:student.id.result == 'pass' %}selected{% endif %}>Pass</option>
+                                                <option value="fail" {% if student.id in results and results|get_item:student.id.result == 'fail' %}selected{% endif %}>Fail</option>
+                                                <option value="on_hold" {% if student.id in results and results|get_item:student.id.result == 'on_hold' %}selected{% endif %}>On Hold</option>
+                                                <option value="not_attempted" {% if student.id not in results or results|get_item:student.id.result == 'not_attempted' %}selected{% endif %}>Not Attempted</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        No students found. <a href="{% url 'student_add' %}">Add students</a> to assign interview results.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Results Summary</h5>
+            </div>
+            <div class="card-body">
+                {% with passed=results.values|length filtered_pass=results.values|dictsort:"result"|length %}
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="border rounded p-2 mb-2">
+                            <div class="fw-bold text-success">Passed</div>
+                            <div>{{ results.values|dictsort:"result"|length }}</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded p-2 mb-2">
+                            <div class="fw-bold text-danger">Failed</div>
+                            <div>0</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded p-2 mb-2">
+                            <div class="fw-bold text-warning">On Hold</div>
+                            <div>0</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded p-2">
+                            <div class="fw-bold text-secondary">Not Attempted</div>
+                            <div>{{ students|length|add:results.values|length|add:-1 }}</div>
+                        </div>
+                    </div>
+                </div>
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

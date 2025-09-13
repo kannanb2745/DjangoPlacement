@@ -6,13 +6,51 @@
         <h2>Dashboard</h2>
         <p>Welcome, {{ user.username }}!</p>
         
+        <!-- Statistics Cards -->
+        <div class="row mt-4 mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Students</h5>
+                        <h2>{{ students_count }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title">Placed Students</h5>
+                        <h2>{{ placed_count }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Interviews</h5>
+                        <h2>{{ interviews_count }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <h5 class="card-title">Placement Rate</h5>
+                        <h2>{% if students_count > 0 %}{{ placed_count|floatformat:0 }}/{{ students_count }}{% else %}0{% endif %}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Cards -->
         <div class="row mt-4">
             <div class="col-md-4">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Students</h5>
                         <p class="card-text">Manage student data and placement status.</p>
-                        <a href="#" class="btn btn-primary">Manage Students</a>
+                        <a href="{% url 'student_list' %}" class="btn btn-primary">Manage Students</a>
+                        <a href="{% url 'student_add' %}" class="btn btn-outline-primary ms-2">Add Student</a>
                     </div>
                 </div>
             </div>
@@ -21,7 +59,8 @@
                     <div class="card-body">
                         <h5 class="card-title">Interviews</h5>
                         <p class="card-text">Schedule and manage company interviews.</p>
-                        <a href="#" class="btn btn-primary">Manage Interviews</a>
+                        <a href="{% url 'interview_list' %}" class="btn btn-primary">Manage Interviews</a>
+                        <a href="{% url 'interview_add' %}" class="btn btn-outline-primary ms-2">Add Interview</a>
                     </div>
                 </div>
             </div>
@@ -30,7 +69,7 @@
                     <div class="card-body">
                         <h5 class="card-title">Reports</h5>
                         <p class="card-text">Download CSV reports and analytics.</p>
-                        <a href="#" class="btn btn-primary">Generate Reports</a>
+                        <a href="{% url 'download_csv' %}" class="btn btn-primary">Download CSV</a>
                     </div>
                 </div>
             </div>

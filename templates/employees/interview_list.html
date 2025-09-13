@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Interviews</h2>
+    <a href="{% url 'interview_add' %}" class="btn btn-primary">Add New Interview</a>
+</div>
+
+{% if page_obj.object_list %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Company Name</th>
+                    <th>Date</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for interview in page_obj.object_list %}
+                <tr>
+                    <td>{{ interview.company_name }}</td>
+                    <td>{{ interview.date|date:"M d, Y" }}</td>
+                    <td>{{ interview.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <a href="{% url 'interview_edit' interview.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="{% url 'interview_delete' interview.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        <a href="{% url 'interview_results' interview.pk %}" class="btn btn-sm btn-outline-success">Results</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+        <nav aria-label="Interview pagination">
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                {% endif %}
+                
+                <li class="page-item active">
+                    <span class="page-link">{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                </li>
+                
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="alert alert-info">
+        No interviews found. <a href="{% url 'interview_add' %}">Schedule the first interview</a>
+    </div>
+{% endif %}
+{% endblock %}
