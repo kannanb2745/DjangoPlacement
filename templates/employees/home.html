@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="jumbotron bg-primary text-white p-5 rounded">
+            <h1 class="display-4">Welcome to Placement Portal</h1>
+            <p class="lead">Manage student placements and interviews efficiently.</p>
+            {% if not user.is_authenticated %}
+                <a class="btn btn-light btn-lg" href="{% url 'sign_in' %}" role="button">Sign In</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
