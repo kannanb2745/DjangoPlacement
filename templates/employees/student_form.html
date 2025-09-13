@@ -1,85 +1,142 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="row">
-    <div class="col-md-8">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>{% if student %}Edit Student{% else %}Add New Student{% endif %}</h2>
-            <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">Back to Students</a>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <!-- Header with Back Button -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">
+          <i class="bi bi-person-lines-fill me-2"></i>
+          {% if student %}Edit Student{% else %}Add New Student{% endif %}
+        </h2>
+        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left-circle me-1"></i> Back to Students
+        </a>
+      </div>
+
+      <!-- Card Form -->
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white py-3">
+          <h5 class="mb-0">{% if student %}Update Student Details{% else %}Student Information{% endif %}</h5>
         </div>
-        
-        <div class="card">
-            <div class="card-body">
-                <form method="post">
-                    {% csrf_token %}
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="{{ form.name.id_for_label }}" class="form-label">Student Name</label>
-                            {{ form.name }}
-                            {% if form.name.errors %}
-                                <div class="text-danger">{{ form.name.errors }}</div>
-                            {% endif %}
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="{{ form.batch.id_for_label }}" class="form-label">Batch</label>
-                            {{ form.batch }}
-                            {% if form.batch.errors %}
-                                <div class="text-danger">{{ form.batch.errors }}</div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    
-                    <div class="row">
-                        <div class="col-md-8 mb-3">
-                            <label for="{{ form.college.id_for_label }}" class="form-label">College</label>
-                            {{ form.college }}
-                            {% if form.college.errors %}
-                                <div class="text-danger">{{ form.college.errors }}</div>
-                            {% endif %}
-                        </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="{{ form.status.id_for_label }}" class="form-label">Placement Status</label>
-                            {{ form.status }}
-                            {% if form.status.errors %}
-                                <div class="text-danger">{{ form.status.errors }}</div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    
-                    <h5 class="mt-4 mb-3">Course Scores</h5>
-                    <div class="row">
-                        <div class="col-md-4 mb-3">
-                            <label for="{{ form.dsa_final_score.id_for_label }}" class="form-label">DSA Final Score</label>
-                            {{ form.dsa_final_score }}
-                            {% if form.dsa_final_score.errors %}
-                                <div class="text-danger">{{ form.dsa_final_score.errors }}</div>
-                            {% endif %}
-                        </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="{{ form.webd_final_score.id_for_label }}" class="form-label">WebD Final Score</label>
-                            {{ form.webd_final_score }}
-                            {% if form.webd_final_score.errors %}
-                                <div class="text-danger">{{ form.webd_final_score.errors }}</div>
-                            {% endif %}
-                        </div>
-                        <div class="col-md-4 mb-3">
-                            <label for="{{ form.react_final_score.id_for_label }}" class="form-label">React Final Score</label>
-                            {{ form.react_final_score }}
-                            {% if form.react_final_score.errors %}
-                                <div class="text-danger">{{ form.react_final_score.errors }}</div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    
-                    <div class="mt-4">
-                        <button type="submit" class="btn btn-primary">
-                            {% if student %}Update Student{% else %}Add Student{% endif %}
-                        </button>
-                        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
-                    </div>
-                </form>
+        <div class="card-body p-4">
+          <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+              <!-- Student Name -->
+              <div class="col-md-6">
+                <div class="form-floating">
+                  {{ form.name }}
+                  <label for="{{ form.name.id_for_label }}"><i class="bi bi-person-fill me-1"></i> Student Name</label>
+                </div>
+                {% if form.name.errors %}
+                  <div class="text-danger small mt-1">{{ form.name.errors }}</div>
+                {% endif %}
+              </div>
+
+              <!-- Batch -->
+              <div class="col-md-6">
+                <div class="form-floating">
+                  {{ form.batch }}
+                  <label for="{{ form.batch.id_for_label }}"><i class="bi bi-calendar-event me-1"></i> Batch</label>
+                </div>
+                {% if form.batch.errors %}
+                  <div class="text-danger small mt-1">{{ form.batch.errors }}</div>
+                {% endif %}
+              </div>
             </div>
+
+            <div class="row g-3 mt-1">
+              <!-- College -->
+              <div class="col-md-8">
+                <div class="form-floating">
+                  {{ form.college }}
+                  <label for="{{ form.college.id_for_label }}"><i class="bi bi-building me-1"></i> College</label>
+                </div>
+                {% if form.college.errors %}
+                  <div class="text-danger small mt-1">{{ form.college.errors }}</div>
+                {% endif %}
+              </div>
+
+              <!-- Status -->
+              <div class="col-md-4">
+                <div class="form-floating">
+                  {{ form.status }}
+                  <label for="{{ form.status.id_for_label }}"><i class="bi bi-check-circle me-1"></i> Placement Status</label>
+                </div>
+                {% if form.status.errors %}
+                  <div class="text-danger small mt-1">{{ form.status.errors }}</div>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Scores -->
+            <h5 class="mt-5 mb-3"><i class="bi bi-bar-chart-line me-2"></i>Course Scores</h5>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="form-floating">
+                  {{ form.dsa_final_score }}
+                  <label for="{{ form.dsa_final_score.id_for_label }}">DSA Final Score</label>
+                </div>
+                {% if form.dsa_final_score.errors %}
+                  <div class="text-danger small mt-1">{{ form.dsa_final_score.errors }}</div>
+                {% endif %}
+              </div>
+              <div class="col-md-4">
+                <div class="form-floating">
+                  {{ form.webd_final_score }}
+                  <label for="{{ form.webd_final_score.id_for_label }}">WebD Final Score</label>
+                </div>
+                {% if form.webd_final_score.errors %}
+                  <div class="text-danger small mt-1">{{ form.webd_final_score.errors }}</div>
+                {% endif %}
+              </div>
+              <div class="col-md-4">
+                <div class="form-floating">
+                  {{ form.react_final_score }}
+                  <label for="{{ form.react_final_score.id_for_label }}">React Final Score</label>
+                </div>
+                {% if form.react_final_score.errors %}
+                  <div class="text-danger small mt-1">{{ form.react_final_score.errors }}</div>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mt-5 d-flex justify-content-start gap-2">
+              <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                <i class="bi bi-save2 me-1"></i>
+                {% if student %}Update Student{% else %}Add Student{% endif %}
+              </button>
+              <a href="{% url 'student_list' %}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle me-1"></i> Cancel
+              </a>
+            </div>
+          </form>
         </div>
+      </div>
     </div>
+  </div>
 </div>
+
+<!-- Bootstrap Icons CDN if not already in base.html -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Built-in JS Validation -->
+<script>
+  (() => {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>
 {% endblock %}

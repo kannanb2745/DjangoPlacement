@@ -1,15 +1,110 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="jumbotron bg-primary text-white p-5 rounded">
-            <h1 class="display-4">Welcome to Placement Portal</h1>
-            <p class="lead">Manage student placements and interviews efficiently.</p>
-            {% if not user.is_authenticated %}
-                <a class="btn btn-light btn-lg" href="{% url 'sign_in' %}" role="button">Sign In</a>
-            {% endif %}
-        </div>
+<style>
+/* === General Reset & Fonts === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* === Centering Container === */
+.container-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* === Hero (Jumbotron) === */
+.jumbotron {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: #fff;
+    padding: 60px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 800px;
+}
+.jumbotron:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.jumbotron h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.jumbotron p.lead {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* === Buttons === */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-light {
+    background: #fff;
+    color: #007bff;
+    border: none;
+}
+.btn-light:hover {
+    background: #f1f1f1;
+    color: #0056b3;
+}
+
+/* === Small Screen Responsiveness === */
+@media (max-width: 600px) {
+    .jumbotron h1 {
+        font-size: 28px;
+    }
+    .jumbotron p.lead {
+        font-size: 16px;
+    }
+    .btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+</style>
+
+<div class="container-center">
+    <div class="jumbotron">
+        <h1>Welcome to Placement Portal</h1>
+        <p class="lead">Manage student placements and interviews efficiently.</p>
+        {% if not user.is_authenticated %}
+            <a class="btn btn-light" href="{% url 'sign_in' %}" role="button">Sign In</a>
+        {% endif %}
     </div>
 </div>
+
+<script>
+// === JS for Fade-in Animation ===
+document.addEventListener("DOMContentLoaded", () => {
+    const jumbo = document.querySelector(".jumbotron");
+    jumbo.style.opacity = 0;
+    jumbo.style.transform = "translateY(30px)";
+    setTimeout(() => {
+        jumbo.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+        jumbo.style.opacity = 1;
+        jumbo.style.transform = "translateY(0)";
+    }, 100);
+});
+</script>
 {% endblock %}

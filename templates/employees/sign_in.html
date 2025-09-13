@@ -1,32 +1,77 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header">
-                <h3>Sign In</h3>
-            </div>
-            <div class="card-body">
-                <form method="post">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username/Email</label>
-                        <input type="text" class="form-control" id="username" name="username" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Sign In</button>
-                </form>
-                
-                <div class="mt-3">
-                    <p>Don't have an account? <a href="{% url 'signup' %}">Sign Up</a></p>
-                    <p><small class="text-muted">Test account: admin / admin123</small></p>
-                </div>
-            </div>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg border-0 rounded-4">
+        <!-- Header -->
+        <div class="card-header bg-gradient text-white text-center py-4" style="background: linear-gradient(90deg,#0d6efd,#0b5ed7);">
+          <h3 class="mb-0">
+            <i class="bi bi-box-arrow-in-right me-2"></i> Sign In
+          </h3>
         </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+          <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="username" name="username" placeholder="Username / Email" required>
+              <label for="username"><i class="bi bi-person-circle me-1"></i> Username / Email</label>
+              <div class="invalid-feedback">Please enter your username or email.</div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-floating mb-4">
+              <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+              <label for="password"><i class="bi bi-lock-fill me-1"></i> Password</label>
+              <div class="invalid-feedback">Please enter your password.</div>
+            </div>
+
+            <!-- Button -->
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+              </button>
+            </div>
+          </form>
+
+          <!-- Links -->
+          <div class="text-center mt-4">
+            <p class="mb-1">
+              Don’t have an account?
+              <a href="{% url 'signup' %}" class="fw-semibold text-decoration-none">Sign Up</a>
+            </p>
+            <small class="text-muted d-block mt-2">
+              <i class="bi bi-info-circle me-1"></i> Test account: <strong>admin / admin123</strong>
+            </small>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 </div>
+
+<!-- Bootstrap form validation script (built-in JS usage) -->
+<script>
+  (() => {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>
+
+<!-- Bootstrap Icons CDN if not already in base.html -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 {% endblock %}

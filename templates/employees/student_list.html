@@ -1,92 +1,124 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Students</h2>
-    <a href="{% url 'student_add' %}" class="btn btn-primary">Add New Student</a>
-</div>
+<div class="container py-5">
+  <!-- Header Section -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">
+      <i class="bi bi-people-fill me-2"></i> Students
+    </h2>
+    <a href="{% url 'student_add' %}" class="btn btn-primary btn-lg shadow-sm">
+      <i class="bi bi-plus-circle me-1"></i> Add New Student
+    </a>
+  </div>
 
-<!-- Search Form -->
-<div class="row mb-4">
-    <div class="col-md-6">
-        <form method="get" class="d-flex">
-            <input type="text" name="search" class="form-control" placeholder="Search by name, batch, or college..." value="{{ query }}">
-            <button type="submit" class="btn btn-outline-secondary ms-2">Search</button>
-            {% if query %}
-                <a href="{% url 'student_list' %}" class="btn btn-outline-danger ms-2">Clear</a>
-            {% endif %}
-        </form>
+  <!-- Search Form -->
+  <div class="row mb-4">
+    <div class="col-md-8 col-lg-6">
+      <form method="get" class="input-group">
+        <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+        <input type="text" name="search" class="form-control" placeholder="Search by name, batch, or college..." value="{{ query }}">
+        <button type="submit" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-right-circle"></i> Search
+        </button>
+        {% if query %}
+          <a href="{% url 'student_list' %}" class="btn btn-outline-danger">
+            <i class="bi bi-x-circle"></i> Clear
+          </a>
+        {% endif %}
+      </form>
     </div>
-</div>
+  </div>
 
-{% if page_obj.object_list %}
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Batch</th>
-                    <th>College</th>
-                    <th>Status</th>
-                    <th>DSA Score</th>
-                    <th>WebD Score</th>
-                    <th>React Score</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for student in page_obj.object_list %}
-                <tr>
-                    <td>{{ student.name }}</td>
-                    <td>{{ student.batch }}</td>
-                    <td>{{ student.college }}</td>
-                    <td>
-                        <span class="badge {% if student.status == 'placed' %}bg-success{% else %}bg-warning{% endif %}">
-                            {{ student.get_status_display }}
-                        </span>
-                    </td>
-                    <td>{{ student.dsa_final_score }}</td>
-                    <td>{{ student.webd_final_score }}</td>
-                    <td>{{ student.react_final_score }}</td>
-                    <td>
-                        <a href="{% url 'student_edit' student.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <a href="{% url 'student_delete' student.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
+  <!-- Students Table -->
+  {% if page_obj.object_list %}
+    <div class="card shadow-sm border-0 rounded-3">
+      <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle mb-0">
+          <thead class="table-primary">
+            <tr>
+              <th>Name</th>
+              <th>Batch</th>
+              <th>College</th>
+              <th>Status</th>
+              <th class="text-center">DSA</th>
+              <th class="text-center">WebD</th>
+              <th class="text-center">React</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for student in page_obj.object_list %}
+            <tr>
+              <td><i class="bi bi-person-circle me-1 text-primary"></i>{{ student.name }}</td>
+              <td>{{ student.batch }}</td>
+              <td>{{ student.college }}</td>
+              <td>
+                <span class="badge px-3 py-2 {% if student.status == 'placed' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                  {{ student.get_status_display }}
+                </span>
+              </td>
+              <td class="text-center">{{ student.dsa_final_score }}</td>
+              <td class="text-center">{{ student.webd_final_score }}</td>
+              <td class="text-center">{{ student.react_final_score }}</td>
+              <td class="text-center">
+                <div class="btn-group" role="group">
+                  <a href="{% url 'student_edit' student.pk %}" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+                  <a href="{% url 'student_delete' student.pk %}" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
         </table>
+      </div>
     </div>
-    
+
     <!-- Pagination -->
     {% if page_obj.has_other_pages %}
-        <nav aria-label="Student pagination">
-            <ul class="pagination">
-                {% if page_obj.has_previous %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&search={{ query }}{% endif %}">Previous</a>
-                    </li>
-                {% endif %}
-                
-                <li class="page-item active">
-                    <span class="page-link">{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-                </li>
-                
-                {% if page_obj.has_next %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&search={{ query }}{% endif %}">Next</a>
-                    </li>
-                {% endif %}
-            </ul>
-        </nav>
+      <nav class="mt-4" aria-label="Student pagination">
+        <ul class="pagination justify-content-center">
+          {% if page_obj.has_previous %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&search={{ query }}{% endif %}">
+                <i class="bi bi-arrow-left"></i> Previous
+              </a>
+            </li>
+          {% endif %}
+          <li class="page-item active">
+            <span class="page-link">
+              Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+          </li>
+          {% if page_obj.has_next %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&search={{ query }}{% endif %}">
+                Next <i class="bi bi-arrow-right"></i>
+              </a>
+            </li>
+          {% endif %}
+        </ul>
+      </nav>
     {% endif %}
-{% else %}
-    <div class="alert alert-info">
-        {% if query %}
-            No students found matching "{{ query }}". <a href="{% url 'student_list' %}">Show all students</a>
-        {% else %}
-            No students found. <a href="{% url 'student_add' %}">Add the first student</a>
-        {% endif %}
+  {% else %}
+    <!-- Empty State -->
+    <div class="alert alert-info shadow-sm">
+      <i class="bi bi-info-circle me-1"></i>
+      {% if query %}
+        No students found matching <strong>"{{ query }}"</strong>.
+        <a href="{% url 'student_list' %}" class="fw-semibold">Show all students</a>
+      {% else %}
+        No students found.
+        <a href="{% url 'student_add' %}" class="fw-semibold">Add the first student</a>
+      {% endif %}
     </div>
-{% endif %}
+  {% endif %}
+</div>
+
+<!-- Bootstrap Icons CDN (if not already in base.html) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 {% endblock %}
